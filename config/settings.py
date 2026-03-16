@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "drf_yasg",
     'django_filters',
+    "graphene_django",
     #Apps
     "tasks",
 ]
@@ -128,4 +129,8 @@ STATIC_URL = "static/"
 REST_FRAMEWORK = {
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 5
+}
+
+GRAPHENE = {
+    "SCHEMA" : "config.schema.schema"
 }

@@ -1,0 +1,10 @@
+adrf
+psycopg2-binary
+uvicorn
+Django-cors-headers
+pyjwt
+requests
+drf-yasg
+graphql-core
+graphql-relay
+graphene-django

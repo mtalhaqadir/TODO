@@ -26,7 +26,8 @@ class Query(graphene.ObjectType):
     all_tasks = graphene.Field(
         TaskPaginationType,
         page=graphene.Int(),
-        page_size=graphene.Int()
+        page_size=graphene.Int(),
+        status = graphene.String()
     )
 
     search_titles = graphene.List(
@@ -39,9 +40,13 @@ class Query(graphene.ObjectType):
         qs = Task.objects.filter(title__icontains=title)
         return [task.title for task in qs]
 
-    def resolve_all_tasks(root, info, page=1, page_size=5):
+    def resolve_all_tasks(root, info, page=1, page_size=5,status = None):
         qs = Task.objects.all()
-
+        
+        if status:
+            qs = qs.filter(status=status)
+        
+        
         total = qs.count()
 
         if total == 0:

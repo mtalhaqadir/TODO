@@ -12,6 +12,7 @@ from .models import Task
 from .serializers import TaskSerializer
 from rest_framework.pagination import PageNumberPagination
 from drf_yasg import openapi
+from django.shortcuts import render
 
 
 
@@ -135,13 +136,13 @@ def update_task(request,task_id):
 #   Delete Task
 
 @swagger_auto_schema(method='delete',
-    operation_summary="Delete Tasks by ID",
+    operation_summary="Delete Tasks.",
     tags=["Tasks"]
     )
 @api_view(["DELETE"])
-def delete_task(request,task_d):
+def delete_task(request,task_id):
     try:
-        task = Task.objects.get(id = task_d)
+        task = Task.objects.get(id = task_id)
         task.delete()
         
         return Response(

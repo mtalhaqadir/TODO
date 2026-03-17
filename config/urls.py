@@ -43,9 +43,7 @@ urlpatterns = [
     path('api/task/',include('tasks.urls')),
     # ✅ Swagger UI
     path('swagger/', schema_view.with_ui('swagger', cache_timeout=0), name='swagger-ui'),
-    
     #
     path("graphql/",csrf_exempt(GraphQLView.as_view(graphiql = True))),
-    
     
     ]

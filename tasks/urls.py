@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import index
+
 
 from .views import create_task,list_tasks,update_task,delete_task
 

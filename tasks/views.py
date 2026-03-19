@@ -53,7 +53,7 @@ def create_task(request):
         openapi.Parameter('ordering', openapi.IN_QUERY, description="Sort field (Title, Created_at, Status)", type=openapi.TYPE_STRING),
         openapi.Parameter("direction", openapi.IN_QUERY, description="Sort Direction (asc or desc)", type=openapi.TYPE_STRING, enum=["asc", "desc"]),
         openapi.Parameter('id', openapi.IN_QUERY, description='Get Single Task by ID', type=openapi.TYPE_INTEGER),
-        openapi.Parameter('get_all', openapi.IN_QUERY, description='Get all tasks without pagination.', type=openapi.TYPE_BOOLEAN),
+        openapi.Parameter('get_all', openapi.IN_QUERY, description='Get all tasks without pagination.', type=openapi.TYPE_STRING,enum = ["ALL"]),
     ]
 )
 @api_view(["GET"])
@@ -98,8 +98,8 @@ def list_tasks(request):
         tasks = tasks.order_by(ordering)
         
         # FIXED: Check for get_all parameter correctly
-        get_all = request.query_params.get("get_all", "").lower() == "true"
-        if get_all:
+        get_all = request.query_params.get("get_all", "")
+        if get_all =="ALL":
             serializer = TaskSerializer(tasks, many=True)
             return Response({
                 "count": tasks.count(),
@@ -166,7 +166,7 @@ def delete_task(request,task_id):
         
         return Response(
             {"message": "Task Deleted Successfully."},
-            status=status.HTTP_204_NO_CONTENT
+            status=status.HTTP_200_OK
         )
     except Task.DoesNotExist:
         return Response(
